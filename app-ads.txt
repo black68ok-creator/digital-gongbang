@@ -1,0 +1,3 @@
+# app-ads.txt for Digital Gongbang (디지털공방)
+# Mindful Rhythm (com.mindfulrhythm.app) shows no ads and uses no ad SDKs.
+# No authorized ad sellers. Add entries below only if ads are introduced in the future.
