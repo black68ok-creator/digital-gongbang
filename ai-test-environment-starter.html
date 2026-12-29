@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Test Environment Security Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps for reviewing AI test environments and protecting model assets. AI 테스트 환경 보안 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/ai-test-environment-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}</style>
+</head>
+<body><main>
+<p><a href="./#ai-test-environment-model-protection-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free AI Test Environment Security Starter</h1>
+<img src="assets/ai-test-environment-model-protection-kit-v1-cover.png" width="1280" height="720" alt="Illustration of access between test, staging and production environments">
+<h2>Four steps to review your AI test environments</h2>
+<ol>
+<li><strong>Inventory your assets.</strong> List the model code, weights, checkpoints and datasets in each environment, along with an owner.</li>
+<li><strong>Review access.</strong> Check multifactor authentication, inactive accounts and permissions that exceed what each identity needs. Record credential identifiers only, never secret values.</li>
+<li><strong>Check both connections and stored credentials.</strong> An environment can provide indirect access to another environment through a stored credential, even when no direct connection is documented.</li>
+<li><strong>Retire sandboxes completely.</strong> Revoke credentials at their providers, preserve required logs and remove remaining assets. Keep a trusted hash manifest of model artifacts separately.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<pre><code>from pathlib import Path
+import hashlib
+
+# Run only on artifacts in a trusted directory you maintain.
+folder = Path("artifacts")
+for path in sorted(folder.rglob("*")):
+    if path.is_symlink():
+        raise SystemExit("Symbolic links are not supported")
+    if path.is_file():
+        h = hashlib.sha256()
+        with path.open("rb") as f:
+            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                h.update(chunk)
+        print(h.hexdigest(), path.relative_to(folder).as_posix())</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>자산을 기록하세요.</strong> 각 환경의 모델 코드, 가중치, 체크포인트, 데이터셋과 담당자를 정리합니다.</li>
+<li><strong>접근 권한을 검토하세요.</strong> 다중 인증, 비활성 계정과 불필요하게 큰 권한을 확인합니다. 인증 정보는 식별용 이름만 기록하고 비밀값은 적지 않습니다.</li>
+<li><strong>환경 연결과 저장된 인증 정보를 함께 확인하세요.</strong> 직접적인 연결이 없어도 저장된 인증 정보를 통해 다른 환경에 접근할 수 있습니다.</li>
+<li><strong>샌드박스를 완전히 폐기하세요.</strong> 인증 정보를 제공자에서 폐기하고 필요한 로그를 보존한 뒤 남은 자산을 삭제합니다. 신뢰할 수 있는 모델 파일 해시 목록은 별도로 보관합니다.</li>
+</ol>
+<p>The full <a href="./#ai-test-environment-model-protection-kit-v1">AI Test Environment Isolation &amp; Model Asset Protection Kit</a> automates this review and generates English and Korean reports, exposure maps and containment checklists.</p>
+</main></body>
+</html>
