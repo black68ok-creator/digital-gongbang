@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Holiday Service Shutdown &amp; Safe Reopening Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps for shutting down services over the holidays and reopening them safely. 연휴 서비스 중단 및 안전 재개 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/holiday-service-shutdown-reopening-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#holiday-service-shutdown-reopening-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free Holiday Service Shutdown &amp; Safe Reopening Starter</h1>
+<img src="assets/holiday-service-shutdown-reopening-kit-v1-cover.png" width="1280" height="720" alt="Mapping dependencies, covering a holiday shutdown and checking services before reopening">
+<h2>Four steps for a planned holiday shutdown</h2>
+<p>Taking one service offline can also affect websites, AI agents and scheduled jobs that depend on it.</p>
+<ol>
+<li><strong>Map dependencies.</strong> List services, databases, AI agents, scheduled jobs and external vendors.</li>
+<li><strong>Prepare the break.</strong> Test a backup restore, check for expiring certificates and fill gaps in on-call coverage.</li>
+<li><strong>Plan for incoming work.</strong> Decide what to queue, handle manually or reject, and estimate how long the backlog will take to clear.</li>
+<li><strong>Reopen in stages.</strong> Restore underlying services first. Review security, remove temporary access, run smoke tests and record human approval.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<pre><code>def backlog_hours(outage_hours, arrivals_per_hour, processing_per_hour):
+    backlog = outage_hours * arrivals_per_hour
+    spare = processing_per_hour - arrivals_per_hour
+    if backlog == 0:
+        return 0
+    if spare &lt;= 0:
+        return None  # The backlog cannot drain.
+    return backlog, backlog / spare
+
+print(backlog_hours(54, 10, 30))  # (540, 27.0)</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>의존 관계를 정리하세요.</strong> 서비스, 데이터베이스, AI 에이전트, 예약 작업, 외부 공급자를 나열합니다.</li>
+<li><strong>연휴를 준비하세요.</strong> 백업 복구를 테스트하고, 만료되는 인증서를 확인하고, 당직 공백을 채웁니다.</li>
+<li><strong>유입 작업의 처리 방식을 정하세요.</strong> 저장하거나 수동으로 처리하거나 거부할 작업을 구분하고, 누적 작업 처리 시간을 추정합니다.</li>
+<li><strong>단계적으로 재개하세요.</strong> 기반 서비스부터 복구하고 보안 검토, 임시 권한 제거, 기본 동작 테스트, 담당자 승인을 진행합니다.</li>
+</ol>
+<!-- GUMROAD_URL_PENDING: holiday-service-shutdown-reopening-kit-v1 (id 48). Replace the purchase link below with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" target="_blank" rel="noopener">Open the full kit on Gumroad · $15</a></p>
+</main></body>
+</html>
