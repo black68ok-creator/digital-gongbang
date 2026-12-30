@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free LLM API Outage Failover Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps for finding shared dependencies in LLM fallback routes. LLM API 장애 대비 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/llm-api-outage-failover-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#llm-api-outage-failover-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free LLM API Outage Failover Starter</h1>
+<img src="assets/llm-api-outage-failover-kit-v1-cover.png" width="1280" height="720" alt="An unavailable primary API, an independent backup and a recovery queue">
+<h2>Four steps to check your AI fallback routes</h2>
+<p>On December 30, 2026, <a href="https://technode.com/2026/12/30/deepseek-suffers-three-service-disruptions-in-a-single-day/">TechNode reported</a> that DeepSeek had three service disruptions the previous day, totaling 103 minutes. Two different API addresses are not independent if both depend on the same upstream service.</p>
+<ol>
+<li><strong>Map shared dependencies.</strong> For every route, record the gateway, the underlying model provider and the region.</li>
+<li><strong>Check fallback compatibility.</strong> Confirm that each backup supports the required tools and output formats, and that it is approved for the data being sent.</li>
+<li><strong>Bound retries and spending.</strong> Limit the number of attempts, set a total time limit and check the cost of backup models.</li>
+<li><strong>Plan for complete outages.</strong> Save deferred requests only where storage is permitted. Test recovery with non-sensitive input, and prevent duplicate actions in your application.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<pre><code>routes = {
+    "direct": {"provider-a"},
+    "aggregator": {"gateway-b", "provider-a"},
+    "backup": {"provider-c"},
+}
+
+def available_routes(failed_domain):
+    return [
+        name for name, domains in routes.items()
+        if failed_domain not in domains
+    ]
+
+print(available_routes("provider-a"))  # ['backup']</code></pre>
+<p>The surviving route in this example still needs to be checked for capabilities, data approval and cost.</p>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>공통 의존성을 기록하세요.</strong> 각 경로의 중계 서비스, 실제 모델 공급자와 리전을 기록합니다.</li>
+<li><strong>대체 경로의 호환성을 확인하세요.</strong> 필요한 도구와 출력 형식을 지원하는지, 해당 데이터를 보내도 되는 공급자인지 확인합니다.</li>
+<li><strong>재시도와 비용을 제한하세요.</strong> 재시도 횟수와 전체 제한 시간을 정하고 대체 모델의 비용을 확인합니다.</li>
+<li><strong>전체 장애에 대비하세요.</strong> 저장이 허용된 요청만 보관하고, 민감하지 않은 입력으로 복구를 시험하며, 애플리케이션에서 중복 실행을 방지합니다.</li>
+</ol>
+<p>The full <a href="./#llm-api-outage-failover-kit-v1">LLM API Outage Failover & Recovery Kit</a> adds an offline audit, outage simulations, a runtime router, an optional recovery queue and English/Korean reports.</p>
+<p><a href="https://drive.google.com/file/d/1yEx--NWamMPj46LBIBcXGrmffLg_tl2X/view" target="_blank" rel="noopener">Open the full kit in Google Drive · $15</a></p>
+</main></body>
+</html>
