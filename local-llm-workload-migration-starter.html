@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Local LLM Migration Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps for deciding whether to move cloud AI workloads to a local LLM. 로컬 LLM 작업 이전 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/local-llm-workload-migration-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#local-llm-workload-migration-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free Local LLM Migration Starter</h1>
+<img src="assets/local-llm-workload-migration-kit-v1-cover.png" width="1280" height="720" alt="Checking memory, testing tasks and comparing costs before moving AI workloads to a local LLM">
+<h2>Four steps before moving AI workloads to a local LLM</h2>
+<p>A small model download does not tell you how much memory your workload needs or whether running it locally saves money. Evaluate each task separately.</p>
+<ol>
+<li><strong>Estimate memory.</strong> Add model weights, KV cache for your context length and concurrency, and runtime overhead.</li>
+<li><strong>Test your own tasks.</strong> Use representative examples with personal information removed. Treat a few successful answers as weak evidence.</li>
+<li><strong>Count every cost.</strong> Include electricity, hardware, maintenance and human review, and count shared hardware only once.</li>
+<li><strong>Keep private tasks private.</strong> Verify that your local server runs models on your machine. If a private task cannot run locally, pause it instead of sending it to the cloud.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<pre><code>def memory_gb(weights_gb, kv_bytes_per_token, context, concurrency, overhead_gb=1):
+    kv = kv_bytes_per_token * context * concurrency / 1_000_000_000
+    return weights_gb + kv + overhead_gb
+
+print(round(memory_gb(2.6, 65536, 4096, 1), 2))  # 3.87
+print(round(memory_gb(2.6, 65536, 32768, 4), 2)) # 12.19</code></pre>
+<p>The numbers above are illustrative decimal gigabytes.</p>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>메모리를 계산하세요.</strong> 모델 가중치에 컨텍스트 길이와 동시 요청 수에 따른 KV 캐시, 실행 환경의 추가 메모리를 더합니다.</li>
+<li><strong>내 작업으로 테스트하세요.</strong> 개인정보를 제거한 대표 사례를 사용하고, 몇 번의 성공만으로 판단하지 마세요.</li>
+<li><strong>모든 비용을 계산하세요.</strong> 전기료, 장비비, 유지보수비와 사람 검수 비용을 포함합니다.</li>
+<li><strong>비공개 작업은 로컬에 유지하세요.</strong> 서버가 실제로 내 장비에서 모델을 실행하는지 확인하세요.</li>
+</ol>
+<p>The full <a href="./#local-llm-workload-migration-kit-v1">Local LLM Workload Migration &amp; Cost Planner Kit (v1)</a> adds workload benchmarks, portfolio cost planning and English/Korean reports.</p>
+<!-- GUMROAD_URL_PLACEHOLDER: local-llm-workload-migration-kit-v1 (id 47). Replace the purchase link below with the Gumroad URL after listing. -->
+<p><a href="https://drive.google.com/file/d/1tBTcmglSbWoQUFih2ljmDjZddV72HBOT/view" target="_blank" rel="noopener">Open the full kit in Google Drive · $15</a></p>
+</main></body>
+</html>
