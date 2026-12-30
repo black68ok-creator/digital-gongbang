@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free glibc Patch &amp; Restart Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps for checking glibc patches and restarts on Linux hosts and containers. glibc 패치 및 재시작 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/glibc-fleet-patch-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}</style>
+</head>
+<body><main>
+<p><a href="./#glibc-fleet-patch-restart-audit-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free glibc Patch &amp; Restart Starter</h1>
+<img src="assets/glibc-fleet-patch-restart-audit-kit-v1-cover.png" width="1280" height="720" alt="Three stages of a glibc fleet review: update required, restart required and verified">
+<h2>Four steps to check your Linux systems for CVE-2026-136270</h2>
+<ol>
+<li><strong>Inventory your systems.</strong> Include shared Linux hosts, containers and AI agent runners. Record each system's distribution, release and complete glibc package version.</li>
+<li><strong>Compare with the vendor advisory.</strong> Linux distributions backport security fixes. Check the current <a href="https://ubuntu.com/security/CVE-2026-136270">Ubuntu advisory</a> or <a href="https://security-tracker.debian.org/tracker/CVE-2026-136270">Debian advisory</a>, or the advisory for your own distribution.</li>
+<li><strong>Update, then restart.</strong> Test the update on one system first. Restart affected services or reboot, and rebuild and redeploy affected containers.</li>
+<li><strong>Verify with a fresh inventory.</strong> Record restart verification separately. Keep systems with missing information open until they have been checked.</li>
+</ol>
+<h2>Free command and Python snippet</h2>
+<p>On a Debian or Ubuntu system you administer, this command saves installed package information:</p>
+<pre><code>dpkg-query -W -f='${binary:Package}\t${Version}\t${db:Status-Status}\n' 'libc6*' &gt; host-01.tsv</code></pre>
+<pre><code># Read the saved package information.
+from pathlib import Path
+
+for line in Path("host-01.tsv").read_text().splitlines():
+    if not line.strip():
+        continue
+    package, version, state = line.split("\t")
+    if state == "installed" and package.split(":")[0] == "libc6":
+        print(package, version)</code></pre>
+<p>This example only displays package information. Compare the displayed versions with the current vendor advisory.</p>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>시스템 목록을 만드세요.</strong> 공유 Linux 서버, 컨테이너, AI 에이전트 러너를 포함하고 각 시스템의 배포판, 릴리스, 전체 glibc 패키지 버전을 기록합니다.</li>
+<li><strong>공급업체 보안 공지와 비교하세요.</strong> Linux 배포판은 기존 버전에 보안 수정 사항을 반영하기도 합니다. 사용하는 배포판과 릴리스의 최신 보안 공지를 확인합니다.</li>
+<li><strong>업데이트 후 재시작하세요.</strong> 한 시스템에서 먼저 테스트한 뒤 관련 서비스를 재시작하거나 시스템을 재부팅합니다. 영향받는 컨테이너는 다시 빌드하고 배포합니다.</li>
+<li><strong>최신 목록으로 다시 확인하세요.</strong> 재시작 여부를 별도로 기록하고, 정보가 부족한 시스템은 확인이 끝날 때까지 미완료로 유지합니다.</li>
+</ol>
+<p>The full <a href="./#glibc-fleet-patch-restart-audit-kit-v1">glibc Fleet Patch &amp; Restart Audit Kit</a> automates this review and generates English and Korean reports, staged rollout plans and before-and-after comparisons.</p>
+</main></body>
+</html>
