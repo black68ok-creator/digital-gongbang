@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Chatbot Human Handoff Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps for checking AI disclosures and human handoffs in customer-support chatbots. 챗봇 상담원 연결 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/chatbot-human-handoff-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#chatbot-human-handoff-audit-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free Chatbot Human Handoff Starter</h1>
+<img src="assets/chatbot-human-handoff-audit-kit-v1-cover.png" width="1280" height="720" alt="Checking AI disclosures, human connections and customer holds">
+<h2>Four steps for checking your support chatbot</h2>
+<p>Ask your support chatbot to connect you to a person, then follow that request through the exported logs. Remove personal information from the logs first.</p>
+<ol>
+<li><strong>Check the opening message.</strong> Confirm that the chatbot clearly says it is AI and explains how to reach a person.</li>
+<li><strong>Start the clock at the first request.</strong> Do not reset it when the customer asks again.</li>
+<li><strong>Record what actually happened.</strong> Keep queue entries, appointment offers and connections to a person as separate events.</li>
+<li><strong>Add up later holds.</strong> Review individual and cumulative waiting time across transfers between support teams.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<pre><code>from datetime import datetime
+
+def minutes_between(first_request, human_connected):
+    start = datetime.fromisoformat(first_request)
+    end = datetime.fromisoformat(human_connected)
+    if start.tzinfo is None or end.tzinfo is None:
+        raise ValueError("Include a UTC offset in both timestamps.")
+    return (end - start).total_seconds() / 60
+
+print(minutes_between(
+    "2027-01-04T10:00:00-08:00",
+    "2027-01-04T10:12:00-08:00",
+))  # 12.0</code></pre>
+<p>California AB 1609 takes effect on January 1, 2027 for certain large private businesses. These checks help you review your service; they are not legal advice.</p>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>첫 메시지를 확인하세요.</strong> 챗봇이 AI임을 명확히 알리고 상담원에게 연결되는 방법을 안내하는지 확인합니다.</li>
+<li><strong>첫 요청부터 시간을 재세요.</strong> 고객이 다시 요청해도 대기 시간을 초기화하지 않습니다.</li>
+<li><strong>실제로 일어난 일을 기록하세요.</strong> 대기열 진입, 예약 안내, 실제 상담원 연결을 서로 다른 이벤트로 구분합니다.</li>
+<li><strong>연결 후 대기 시간을 합산하세요.</strong> 상담팀이 바뀌는 동안 발생한 개별 대기와 누적 대기를 확인합니다.</li>
+</ol>
+<!-- GUMROAD_URL_PENDING: chatbot-human-handoff-audit-kit-v1 (id 50). Replace the purchase link below with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" target="_blank" rel="noopener">Open the full kit on Gumroad · $15</a></p>
+</main></body></html>
