@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free January 2027 AI Model Retirement Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps to prepare for the January 2027 OpenAI and Anthropic API model shutdowns. 2027년 1월 AI 모델 종료 대비 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/january-2027-ai-model-retirement-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#january-2027-ai-model-retirement-migration-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free January 2027 AI Model Retirement Starter</h1>
+<img src="assets/january-2027-ai-model-retirement-migration-kit-v1-cover.png" width="1280" height="720" alt="Finding retiring AI models, planning migrations and verifying replacement outputs">
+<p>According to the <a href="https://developers.openai.com/api/docs/deprecations">OpenAI deprecation page</a> and <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic deprecation page</a>, checked December 31, 2026, several API models shut down in January 2027:</p>
+<ul>
+<li>January 6: OpenAI tts-1, tts-1-hd and gpt-4o-mini-tts.</li>
+<li>January 14: GPT-4o, GPT-4o mini, GPT-4.1, GPT-4.1 mini and listed snapshots.</li>
+<li>January 20: several OpenAI realtime and audio models.</li>
+<li>January 22: Anthropic Claude Opus 4.5.</li>
+</ul>
+<h2>Four steps before the shutdown</h2>
+<ol>
+<li><strong>Search both code and usage.</strong> Check application files and provider usage records. External workflows and scheduled jobs may not appear in your repository.</li>
+<li><strong>Save baseline results.</strong> Record outputs for representative inputs while the current model is still available. Remove sensitive information.</li>
+<li><strong>Check the replacement itself.</strong> The replacement for the January 6 speech models requires the Realtime API. Some transcription replacements have another shutdown on February 26, 2027. Fine-tuned OpenAI models follow their base models' schedules.</li>
+<li><strong>Switch gradually.</strong> Compare replacement outputs, test one queued job, then move a small share of traffic. Choose a recovery model that will still be available after the old model shuts down.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>This small example checks a few model aliases. Add the exact snapshot IDs used by your own application.</p>
+<pre><code>import re
+
+# Selected models shutting down in January 2027 (checked 2026-12-31).
+shutdowns = {
+    "tts-1": "2027-01-06",
+    "gpt-4o": "2027-01-14",
+    "gpt-4o-mini": "2027-01-14",
+    "gpt-4.1": "2027-01-14",
+    "claude-opus-4-5": "2027-01-22",
+}
+pattern = "|".join(re.escape(m) for m in sorted(shutdowns, key=len, reverse=True))
+regex = re.compile(r"(?&lt;![\w.-])(" + pattern + r")(?![\w.-])")
+
+text = 'primary = "gpt-4o-mini"; speech = "tts-1"'
+for match in regex.finditer(text):
+    print(match.group(1), shutdowns[match.group(1)])</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>코드와 사용량을 모두 확인하세요.</strong> 애플리케이션 파일과 제공업체의 사용 기록을 비교합니다. 외부 워크플로나 예약 작업은 저장소에서 보이지 않을 수 있습니다.</li>
+<li><strong>기존 결과를 저장하세요.</strong> 현재 모델을 사용할 수 있을 때 대표적인 입력의 출력을 저장하고 민감 정보를 제거합니다.</li>
+<li><strong>대체 모델도 확인하세요.</strong> 1월 6일에 종료되는 음성 합성 모델의 대체 모델은 Realtime API가 필요합니다. 일부 음성 인식 대체 모델은 2027년 2월 26일에 다시 종료됩니다. OpenAI 파인튜닝 모델도 기반 모델과 같은 일정에 종료됩니다.</li>
+<li><strong>점진적으로 전환하세요.</strong> 대체 모델의 출력을 비교하고 대기 작업 하나를 먼저 테스트한 뒤 일부 트래픽만 전환합니다. 복구용으로는 기존 모델 종료 후에도 사용할 수 있는 모델을 선택하세요.</li>
+</ol>
+<!-- GUMROAD_URL_PENDING: january-2027-ai-model-retirement-migration-kit-v1 (id 52). Replace the purchase link below with the Gumroad URL after listing. -->
+<p><a href="https://apricotgeranium.gumroad.com" target="_blank" rel="noopener">Open the full kit on Gumroad · $15</a></p>
+</main></body></html>
