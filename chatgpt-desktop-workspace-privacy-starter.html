@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free ChatGPT Desktop Git Workspace Privacy Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free steps to check uncommitted and untracked Git files for sensitive information after the ChatGPT Desktop upload incident. ChatGPT Desktop Git 작업 공간 개인정보 점검 무료 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/chatgpt-desktop-workspace-privacy-starter.html">
+<meta property="og:title" content="Free ChatGPT Desktop Git Workspace Privacy Starter">
+<meta property="og:description" content="Check staged, uncommitted and untracked Git files before using a desktop AI app.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/chatgpt-desktop-workspace-privacy-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/chatgpt-desktop-workspace-diff-privacy-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free ChatGPT Desktop Git Workspace Privacy Starter","description":"Free steps to check uncommitted and untracked Git files for sensitive information before using a desktop AI app.","datePublished":"2027-01-01","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/chatgpt-desktop-workspace-privacy-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/chatgpt-desktop-workspace-diff-privacy-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#chatgpt-desktop-workspace-diff-privacy-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free ChatGPT Desktop Git Workspace Privacy Starter</h1>
+<img src="assets/chatgpt-desktop-workspace-diff-privacy-kit-v1-cover.png" width="1280" height="720" alt="Checklist for finding sensitive changes in a Git workspace before using desktop AI">
+<p>On December 31, 2026, <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">Mooth reported</a> that ChatGPT Desktop uploaded local workspace changes despite disabled training and analytics settings. OpenAI said the behavior was a bug and that it had disabled the feature.</p>
+<ol>
+<li><strong>Record the current state.</strong> Run <code>git status --short --untracked-files=all</code> and keep the output private before cleaning up.</li>
+<li><strong>Check staged and working versions.</strong> Review <code>git diff --cached</code> and <code>git diff</code> locally for credentials and personal data.</li>
+<li><strong>List untracked files.</strong> Look for environment files, keys, exports and private notes.</li>
+<li><strong>Check tracked files.</strong> Adding a tracked file to <code>.gitignore</code> does not stop Git from tracking it.</li>
+<li><strong>Rotate credentials if needed.</strong> If a real key or password may have been exposed, revoke or replace it through the issuing service.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Save this as a Python file and run it from the root of a trusted local Git repository. It lists filenames only; it is not a complete audit.</p>
+<pre><code>import subprocess
+
+def git_list(*args):
+    result = subprocess.run(
+        [&quot;git&quot;, &quot;--no-optional-locks&quot;, &quot;-c&quot;, &quot;core.fsmonitor=false&quot;, *args],
+        capture_output=True,
+    )
+    if result.returncode:
+        print(&quot;Run this script from the root of a trusted Git repository.&quot;)
+        return []
+    return [p for p in result.stdout.decode(&quot;utf-8&quot;, &quot;replace&quot;).split(&quot;\0&quot;) if p]
+
+for path in git_list(&quot;ls-files&quot;, &quot;--others&quot;, &quot;--exclude-standard&quot;, &quot;-z&quot;):
+    print(&quot;Untracked file:&quot;, repr(path))
+for path in git_list(&quot;ls-files&quot;, &quot;--cached&quot;, &quot;--ignored&quot;, &quot;--exclude-standard&quot;, &quot;-z&quot;):
+    print(&quot;Tracked file matching an ignore rule:&quot;, repr(path))</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li>정리하기 전에 <code>git status --short --untracked-files=all</code>로 현재 상태를 확인하고 결과를 비공개로 보관하세요.</li>
+<li>스테이징된 변경 사항과 작업 파일에서 인증 정보와 개인정보를 로컬로 확인하세요.</li>
+<li>추적되지 않는 파일 중 환경 파일, 키, 내보낸 자료, 개인 메모를 찾아보세요.</li>
+<li>이미 Git이 추적하는 파일은 <code>.gitignore</code>에 추가해도 계속 추적됩니다.</li>
+<li>실제 키나 비밀번호가 노출되었을 가능성이 있으면 발급 서비스에서 폐기하거나 교체하세요.</li>
+</ol>
+<p>Automated screening aid only. A local check cannot prove whether a file was uploaded. Independent product, not affiliated with OpenAI.</p>
+<!-- GUMROAD_URL_PENDING: chatgpt-desktop-workspace-diff-privacy-kit-v1 (id 56). Replace product link hrefs with the Gumroad URL after listing; keep the free starter link. -->
+<p><a href="https://apricotgeranium.gumroad.com" target="_blank" rel="noopener">Open the full kit on Gumroad · $12</a></p>
+</main></body></html>
