@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Gemini 2027 Price Change Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Four free steps for estimating Gemini API costs after January 1, 2027. Gemini 2027년 가격 변경 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/gemini-2027-price-change-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#gemini-2027-price-change-q1-budget-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free Gemini 2027 Price Change Starter</h1>
+<img src="assets/gemini-2027-price-change-q1-budget-kit-v1-cover.png" width="1280" height="720" alt="Finding affected Gemini models, forecasting Q1 budgets and comparing savings scenarios">
+<p>According to <a href="https://ai.google.dev/gemini-api/docs/pricing">Google's Gemini Developer API pricing page</a>, checked December 31, 2026, Standard paid prices double on January 1, 2027 for six models: gemini-3.8-flash, gemini-3.6-flash, gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-robotics-er-2-preview and gemini-robotics-er-2-streaming-preview.</p>
+<h2>Four steps for checking your 2027 Gemini costs</h2>
+<ol>
+<li><strong>Find the affected models.</strong> Search application code, configuration files and scheduled jobs. Distinguish gemini-3.8-flash from gemini-3.8-flash-tts.</li>
+<li><strong>Separate usage categories.</strong> Record uncached input, cached input, output and thinking tokens separately, and include cache storage time.</li>
+<li><strong>Compare the same usage.</strong> Calculate costs at both 2026 and 2027 prices, then add expected growth for January through March.</li>
+<li><strong>Test alternatives before switching.</strong> Compare a partial move to another model and check the quality of its answers with representative requests.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<pre><code>def gemini_flash_cost(input_tokens, cached_tokens, output_tokens, thinking_tokens, year):
+    multiplier = 2 if year &gt;= 2027 else 1
+    return multiplier * (
+        input_tokens * 0.75
+        + cached_tokens * 0.075
+        + (output_tokens + thinking_tokens) * 3.75
+    ) / 1_000_000
+
+# Gemini 3.8 Flash or 3.6 Flash, Standard paid tier.
+# Excludes cache storage, grounding and other charges.
+for year in (2026, 2027):
+    print(year, gemini_flash_cost(1_000_000, 0, 200_000, 50_000, year))
+# 2026 1.6875
+# 2027 3.375</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li><strong>영향받는 모델을 찾으세요.</strong> 애플리케이션 코드, 설정 파일과 예약 작업을 확인합니다. gemini-3.8-flash와 gemini-3.8-flash-tts를 구분해야 합니다.</li>
+<li><strong>사용량을 구분하세요.</strong> 일반 입력, 캐시된 입력, 출력, 사고 토큰을 나누고 캐시 저장 시간도 기록합니다.</li>
+<li><strong>같은 사용량으로 비교하세요.</strong> 2026년과 2027년 가격으로 각각 계산한 뒤 1월부터 3월까지의 예상 증가율을 반영합니다.</li>
+<li><strong>전환 전에 다른 모델을 테스트하세요.</strong> 일부 트래픽만 옮기는 비용을 비교하고 실제 요청으로 답변 품질을 확인합니다.</li>
+</ol>
+<!-- GUMROAD_URL_PENDING: gemini-2027-price-change-q1-budget-kit-v1 (id 51). Replace the purchase link below with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" target="_blank" rel="noopener">Open the full kit on Gumroad · $15</a></p>
+</main></body></html>
