@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free MITNC AI License Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free steps to find AI-restrictive licenses before an AI coding agent reads your project. AI 라이선스 점검 무료 시작 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/mitnc-ai-license-starter.html">
+<style>body{margin:0;background:#f4f2e9;color:#193635;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#176b5b}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#mitnc-ai-license-audit-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free MITNC AI License Starter</h1>
+<img src="assets/mitnc-ai-license-audit-kit-v1-cover.png" width="1280" height="720" alt="Checklist for finding AI license restrictions before an AI coding agent reads a project">
+<p>MITNC-1.0 excludes Anthropic and Claude products. MITNC-1.1 excludes AI labs based on their conduct, as explained by <a href="https://thenewstack.io/no-claude-license-mitnc/">The New Stack</a> on December 30, 2026. Check the license itself rather than relying on a name that begins with "MIT".</p>
+<ol>
+<li><strong>Check the whole project.</strong> Look at root and nested license files, including vendored and installed dependencies.</li>
+<li><strong>Compare declarations.</strong> Check whether package metadata matches the license file.</li>
+<li><strong>Include models and datasets.</strong> Read the license fields in model cards, dataset cards and software inventories.</li>
+<li><strong>Identify the AI provider.</strong> Find out which service receives files from your coding tool.</li>
+<li><strong>Record your review.</strong> Save the license version and a hash, and review again after updates.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Save this as a Python file and run it inside a trusted local project. It checks common license filenames only; it is not a complete audit.</p>
+<pre><code>from pathlib import Path
+import re
+
+pattern = re.compile(r"mitnc|no[ -]claude|no[ -]capture", re.I)
+for path in sorted(Path(".").rglob("*")):
+    if path.is_symlink() or not path.is_file():
+        continue
+    if ".git" in path.parts:
+        continue
+    if path.name.lower().startswith(("license", "licence", "copying", "notice")):
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            print("Review unreadable file:", path)
+            continue
+        if pattern.search(text):
+            print("Review license:", path)</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li>루트 폴더와 하위 의존성의 라이선스 파일을 모두 확인하세요.</li>
+<li>패키지 설정에 적힌 라이선스와 실제 라이선스 파일을 비교하세요.</li>
+<li>모델 카드, 데이터셋 카드, 소프트웨어 구성 목록도 확인하세요.</li>
+<li>AI 코딩 도구가 파일을 어느 제공업체에 전달하는지 확인하세요.</li>
+<li>검토한 라이선스 버전을 기록하고 업데이트 후 다시 확인하세요.</li>
+</ol>
+<p>Automated screening aid only. Not legal advice.</p>
+<!-- GUMROAD_URL_PENDING: mitnc-ai-license-audit-kit-v1 (id 55). Replace product link hrefs with the Gumroad URL after listing; keep the free starter link. -->
+<p><a href="https://apricotgeranium.gumroad.com" target="_blank" rel="noopener">Open the full kit on Gumroad · $12</a></p>
+</main></body></html>
