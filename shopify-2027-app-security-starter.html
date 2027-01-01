@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 2027 Shopify App Security and API Migration Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free checklist for Shopify 2027 changes: expiring offline tokens, IP allowlists, customer data and API 2027-01. 2027년 Shopify 앱 보안 및 API 전환 무료 점검 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/shopify-2027-app-security-starter.html">
+<meta property="og:title" content="Free 2027 Shopify App Security and API Migration Starter">
+<meta property="og:description" content="Check your Shopify apps before the January 2027 security and API deadlines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/shopify-2027-app-security-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/shopify-2027-app-security-api-migration-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free 2027 Shopify App Security and API Migration Starter","description":"Free checklist for Shopify 2027 changes: expiring offline tokens, IP allowlists, customer data and API 2027-01. 2027년 Shopify 앱 보안 및 API 전환 무료 점검 가이드.","datePublished":"2027-01-02","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/shopify-2027-app-security-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/shopify-2027-app-security-api-migration-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#171b3d;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#343c91}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#shopify-2027-app-security-api-migration-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free 2027 Shopify App Security and API Migration Starter</h1>
+<img src="assets/shopify-2027-app-security-api-migration-kit-v1-cover.png" width="1280" height="720" alt="2027 deadlines for checking Shopify apps">
+<p>Shopify says that on January 15, 2027, it will <a href="https://shopify.dev/changelog/posts/public-apps-without-an-ip-allowlist-will-be-uninstalled">uninstall public apps without an enforced IP allowlist</a> from all merchant stores and permanently remove them from the App Store. Enable enforcement by January 14, 2027 at 11:59 PM ET (January 15, 13:59 KST). Separately, <a href="https://shopify.dev/docs/api/usage/versioning">API version 2026-01</a> becomes inaccessible on January 16, 2027 at 15:00 UTC.</p>
+<ol>
+<li><strong>Check installation requirements.</strong> Filter your Shopify Dev Dashboard apps by Alert. Public apps need expiring offline tokens and network access declarations. Partner custom apps installed outside your organization need an IP allowlist.</li>
+<li><strong>List outbound callers.</strong> Include web servers, scheduled jobs, webhooks and third-party tools. Use public NAT addresses, not private server addresses.</li>
+<li><strong>Test and enforce.</strong> Test the network policy against recent traffic in Shopify before enforcing it. Changes can take up to 30 minutes to propagate.</li>
+<li><strong>Search for removed APIs.</strong> In <a href="https://shopify.dev/changelog/release-notes/2027-01">API 2027-01</a>, replace <code>automaticDiscounts</code> with <code>discountNodes</code> and <code>method:automatic</code>, and <code>metafieldInteger</code> with <code>metafieldInt</code>.</li>
+<li><strong>Review customer permissions.</strong> Before January 19, check approvals for customer fields in REST fulfillment responses. Before February 1, request <code>write_customers</code> if creating orders edits existing customers.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Save this as <code>check_allowlist.py</code> and run <code>python check_allowlist.py</code>. This simplified check covers IP-address rules only. It does not check cloud provider or ASN rules, or verify every address inside a range.</p>
+<pre><code>import ipaddress
+
+def check_allowlist(entries, outbound_ips):
+    problems = []
+    networks = []
+    for entry in entries:
+        try:
+            net = ipaddress.ip_network(entry, strict=True)
+        except ValueError:
+            problems.append(&quot;Invalid or unaligned range: &quot; + entry)
+            continue
+        minimum = 16 if net.version == 4 else 32
+        if net.prefixlen &lt; minimum:
+            problems.append(&quot;Range is too broad: &quot; + entry)
+        elif not net.network_address.is_global:
+            problems.append(&quot;Use a public outbound address: &quot; + entry)
+        else:
+            networks.append(net)
+    for value in outbound_ips:
+        ip = ipaddress.ip_address(value)
+        if not any(ip.version == n.version and ip in n for n in networks):
+            problems.append(&quot;Outbound IP is not covered: &quot; + value)
+    return problems
+
+if __name__ == &quot;__main__&quot;:
+    print(check_allowlist([&quot;8.8.8.0/24&quot;, &quot;10.0.0.1&quot;], [&quot;8.8.8.10&quot;, &quot;1.1.1.1&quot;]))
+</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li>Shopify Dev Dashboard에서 앱 알림을 확인하세요. 공개 앱은 만료되는 오프라인 토큰과 네트워크 액세스 선언이 필요합니다.</li>
+<li>웹 서버, 예약 작업, 웹훅, 외부 연동 도구의 공인 아웃바운드 IP를 기록하세요.</li>
+<li>한국 시간 2027년 1월 15일 13:59까지 공개 앱의 IP 허용 목록을 테스트하고 적용하세요.</li>
+<li>코드에서 automaticDiscounts, marketCurrencySettingsUpdate, metafieldInteger 사용처를 찾아 교체하세요.</li>
+<li>1월 19일 전에 고객 데이터 승인을 확인하고, 2월 1일 전에 주문 생성에 필요한 고객 수정 권한을 확인하세요.</li>
+</ol>
+<p>This guide is a simplified checklist. Confirm deadlines in Shopify documentation. Independent product, not affiliated with Shopify.</p>
+<!-- GUMROAD_URL_PENDING: shopify-2027-app-security-api-migration-kit-v1 (id 60). Replace product link hrefs with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" data-gumroad-pending="shopify-2027-app-security-api-migration-kit-v1">The full kit on Gumroad · $12 (coming soon)</a></p>
+</main></body></html>
