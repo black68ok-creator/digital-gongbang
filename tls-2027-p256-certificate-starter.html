@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 2027 TLS Certificate &amp; P-256 Migration Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free checklist for 2027 SSL/TLS certificate changes: P-256 CA distrust, AWS ACM ACME renewals and 100-day certificates. 2027년 TLS 인증서 P-256 전환 무료 점검 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/tls-2027-p256-certificate-starter.html">
+<meta property="og:title" content="Free 2027 TLS Certificate and P-256 Migration Starter">
+<meta property="og:description" content="Check your HTTPS certificate chains before the 2027 P-256 deadlines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/tls-2027-p256-certificate-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/tls-2027-p256-certificate-migration-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free 2027 TLS Certificate and P-256 Migration Starter","description":"Free checklist for 2027 TLS certificate changes, P-256 CA distrust, AWS ACM ACME renewals and shorter certificate lifetimes.","datePublished":"2027-01-01","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/tls-2027-p256-certificate-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/tls-2027-p256-certificate-migration-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#171b3d;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#343c91}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#tls-2027-p256-certificate-migration-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free 2027 TLS Certificate and P-256 Migration Starter</h1>
+<img src="assets/tls-2027-p256-certificate-migration-kit-v1-cover.png" width="1280" height="720" alt="2027 deadlines for checking TLS certificates">
+<p>An HTTPS certificate can stop being trusted before it expires. <a href="https://www.feistyduck.com/newsletter/issue_144_goodbye_ec-256">Feisty Duck reported</a> that Windows removes trust in P-256 roots on February 23, 2027, and major browsers reject public chains containing any P-256 root or intermediate CA from March 15, 2027. <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-acme.html">AWS documentation</a> says ACM ACME rejects P-256 requests, including renewals, from January 6, 2027.</p>
+<ol>
+<li><strong>Collect public certificate chains.</strong> Export the server certificate, intermediate certificates and root. Do not include private keys.</li>
+<li><strong>Check every CA.</strong> Look for P-256 keys in roots and intermediates, not only in the server certificate.</li>
+<li><strong>Review renewal settings.</strong> Check Certbot key reuse and switch AWS ACM ACME clients from P-256 to P-384 before January 6.</li>
+<li><strong>Review certificate pinning.</strong> Find applications and agents that pin an intermediate or root certificate.</li>
+<li><strong>Test and prepare for shorter lifetimes.</strong> Verify replacement chains with your clients. Maximum public certificate validity becomes 100 days on March 15, 2027 and 47 days on March 15, 2029.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Save this as <code>check_chain.py</code> and run <code>python check_chain.py</code>. This simplified check compares manually recorded public CA algorithms with the expiry date. It does not parse certificates.</p>
+<pre><code>from datetime import date
+
+def certificate_risk(expires_on, ca_algorithms):
+    deadlines = []
+    if ca_algorithms and ca_algorithms[-1] == &quot;P-256&quot;:
+        deadlines.append((date(2027, 2, 23), &quot;Windows P-256 root&quot;))
+    if &quot;P-256&quot; in ca_algorithms:
+        deadlines.append((date(2027, 3, 15), &quot;Browser P-256 CA&quot;))
+    return [(day.isoformat(), reason) for day, reason in sorted(deadlines)
+            if day &lt;= expires_on]
+
+if __name__ == &quot;__main__&quot;:
+    # Algorithms are ordered from the intermediate CA to the root.
+    print(certificate_risk(date(2027, 6, 1), [&quot;P-384&quot;, &quot;P-256&quot;]))
+    print(certificate_risk(date(2027, 2, 1), [&quot;P-384&quot;, &quot;P-256&quot;]))
+</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li>개인 키를 제외하고 서버, 중간 및 루트 인증서를 모으세요.</li>
+<li>서버 인증서뿐 아니라 루트와 중간 CA의 키가 P-256인지 확인하세요.</li>
+<li>Certbot의 키 재사용 설정을 확인하고, 2027년 1월 6일 전에 AWS ACM ACME 클라이언트를 P-384로 전환하세요.</li>
+<li>애플리케이션이나 에이전트가 특정 인증서를 고정하고 있는지 확인하세요.</li>
+<li>교체 인증서를 테스트하고 2027년 3월 15일부터 적용되는 최대 100일 유효기간에 대비해 갱신을 자동화하세요.</li>
+</ol>
+<p>This guide is a simplified checklist. Confirm deadlines with your CA and platform vendors. Independent product.</p>
+<!-- GUMROAD_URL_PENDING: tls-2027-p256-certificate-migration-kit-v1 (id 59). Replace product link hrefs with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" data-gumroad-pending="tls-2027-p256-certificate-migration-kit-v1">The full kit on Gumroad · $12 (coming soon)</a></p>
+</main></body></html>
