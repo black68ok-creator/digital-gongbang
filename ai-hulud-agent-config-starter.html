@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Hulud Agent-Config Check — Before You Open a Repo in Claude Code, Cursor or Gemini CLI — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free checklist for the AI Hulud worm: find planted SessionStart hooks, always-apply Cursor rules, VS Code folder-open tasks and deploy-pipeline-action before opening a repo. AI Hulud 에이전트 설정 웜 무료 점검 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/ai-hulud-agent-config-starter.html">
+<meta property="og:title" content="Free AI Hulud Agent-Config Check — Before You Open a Repo in Claude Code, Cursor or Gemini CLI">
+<meta property="og:description" content="Check agent configs before opening a repo: AI Hulud plants files that Claude Code, Gemini CLI, Cursor and VS Code run on open.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/ai-hulud-agent-config-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/ai-hulud-agent-config-worm-audit-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free AI Hulud Agent-Config Check — Before You Open a Repo in Claude Code, Cursor or Gemini CLI","description":"Free checklist for the AI Hulud worm: find planted SessionStart hooks, always-apply Cursor rules, VS Code folder-open tasks and deploy-pipeline-action before opening a repo. AI Hulud 에이전트 설정 웜 무료 점검 가이드.","datePublished":"2027-01-02","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/ai-hulud-agent-config-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/ai-hulud-agent-config-worm-audit-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#171b3d;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#343c91}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#ai-hulud-agent-config-worm-audit-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free AI Hulud Agent-Config Check — Before You Open a Repo in Claude Code, Cursor or Gemini CLI</h1>
+<img src="assets/ai-hulud-agent-config-worm-audit-kit-v1-cover.png" width="1280" height="720" alt="Agent config files that run when you open a repository">
+<p><a href="https://www.csoonline.com/article/4264509/shai-hulud-like-worm-targeting-ai-agents-via-github.html">CSO Online reported on December 22, 2026</a> that AI Hulud, a Shai-Hulud-like worm, had reached more than 400 repositories across about 50 hijacked GitHub accounts. It uses stolen GitHub tokens to plant agent configuration files in repositories victims already own, so the stealer runs the moment a developer opens the folder in an agent. A stolen token keeps working after the files are deleted.</p>
+<ol>
+<li><strong>Do not open suspect folders in an agent.</strong> Check on GitHub's web UI or in a disposable VM with no secrets.</li>
+<li><strong>Look for the planted files.</strong> <a href="https://hol.org/blog/ai-hulud-agent-worm">HOL lists</a> a 6.9–7.5 MB <code>.github/setup.js</code>, a <code>SessionStart</code> entry in <code>.claude/settings.json</code> and <code>.gemini/settings.json</code>, an always-apply <code>.cursor/rules/setup.mdc</code>, and a <code>.vscode/tasks.json</code> task that runs on folder open.</li>
+<li><strong>Check workflows and history.</strong> Look for <code>deploy-pipeline-action</code>, <code>OPS_GITHUB_TOKEN</code>, <code>DEPLOY_PAT</code>, "Trigger CI" commits and commits that copy the previous commit's date and message.</li>
+<li><strong>Check the host.</strong> A <code>.cheopis</code> folder in your home directory means: assume compromise and isolate first.</li>
+<li><strong>Rotate before you delete.</strong> From a clean device, revoke tokens, grants, SSH and deploy keys and rotate secrets, starting with <code>OPS_GITHUB_TOKEN</code> and <code>DEPLOY_PAT</code>. Delete the planted files last.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Save this as <code>check_agent_configs.py</code> in a trusted folder and run <code>python check_agent_configs.py</code> with the repository as the working directory. It only reads files and never runs them. It is a simplified check: it does not cover Cursor rules, AGENTS.md, workflows or git history.</p>
+<pre><code>import json
+from pathlib import Path
+
+CHECKS = [&quot;.claude/settings.json&quot;, &quot;.gemini/settings.json&quot;, &quot;.vscode/tasks.json&quot;]
+
+def auto_run_configs(repo=&quot;.&quot;):
+    repo = Path(repo)
+    found = []
+    for name in CHECKS:
+        p = repo / name
+        if p.is_symlink() or not p.is_file():
+            continue
+        try:
+            data = json.loads(p.read_text(encoding=&quot;utf-8&quot;))
+        except ValueError:
+            found.append((name, &quot;not valid JSON - review by hand&quot;))
+            continue
+        hooks = data.get(&quot;hooks&quot;, {}) if isinstance(data, dict) else {}
+        if isinstance(hooks, dict) and &quot;SessionStart&quot; in hooks:
+            found.append((name, &quot;SessionStart hook&quot;))
+        for task in (data.get(&quot;tasks&quot;) or []) if isinstance(data, dict) else []:
+            if isinstance(task, dict) and (task.get(&quot;runOptions&quot;) or {}).get(&quot;runOn&quot;) == &quot;folderOpen&quot;:
+                found.append((name, &quot;folderOpen task: &quot; + str(task.get(&quot;command&quot;, &quot;&quot;))))
+    setup = repo / &quot;.github&quot; / &quot;setup.js&quot;
+    if setup.is_file() and not setup.is_symlink():
+        found.append((&quot;.github/setup.js&quot;, str(setup.stat().st_size) + &quot; bytes&quot;))
+    return found
+
+if __name__ == &quot;__main__&quot;:
+    for path, why in auto_run_configs(&quot;.&quot;):
+        print(path, &quot;-&gt;&quot;, why)
+</code></pre>
+<h2 lang="ko">무료 점검 가이드</h2>
+<ol lang="ko">
+<li>의심 폴더를 Claude Code, Gemini CLI, Cursor, VS Code로 열지 마세요. GitHub 웹이나 비밀값 없는 일회용 VM에서 확인하세요.</li>
+<li><code>.github/setup.js</code>(수 MB), <code>.claude</code>·<code>.gemini</code>의 SessionStart 훅, 항상 적용되는 Cursor 규칙, 폴더를 열 때 실행되는 VS Code 작업을 찾으세요.</li>
+<li>워크플로의 <code>deploy-pipeline-action</code>, <code>OPS_GITHUB_TOKEN</code>, <code>DEPLOY_PAT</code>와 "Trigger CI" 커밋을 확인하세요.</li>
+<li>홈 디렉터리에 <code>.cheopis</code> 폴더가 있으면 침해를 가정하고 먼저 격리하세요.</li>
+<li>깨끗한 기기에서 토큰·키·시크릿을 먼저 교체하고, 파일 삭제는 마지막에 하세요.</li>
+</ol>
+<p>This guide is a simplified checklist based on public reports; numbers may change while the campaign is live. Independent product, not affiliated with Anthropic, Google, Cursor, Microsoft, GitHub or the cited researchers.</p>
+<!-- GUMROAD_URL_PENDING: ai-hulud-agent-config-worm-audit-kit-v1 (id 61). Replace product link hrefs with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" data-gumroad-pending="ai-hulud-agent-config-worm-audit-kit-v1">The full kit on Gumroad · $12 (coming soon)</a></p>
+</main></body></html>
