@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free California 2027 SaaS Sales Tax Starter — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free steps to review software, SaaS and AI subscription invoices for California's 2027 sales tax. 2027 캘리포니아 SaaS 판매세 무료 점검 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/california-2027-saas-sales-tax-starter.html">
+<meta property="og:title" content="Free California 2027 SaaS Sales Tax Starter">
+<meta property="og:description" content="Review software and SaaS invoices for California's 2027 sales tax.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/california-2027-saas-sales-tax-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/california-2027-saas-sales-tax-audit-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free California 2027 SaaS Sales Tax Starter","description":"Free steps to review software and SaaS invoices for California's 2027 sales tax.","datePublished":"2027-01-01","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/california-2027-saas-sales-tax-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/california-2027-saas-sales-tax-audit-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#123b3a;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#1d5350}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#california-2027-saas-sales-tax-audit-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free California 2027 SaaS Sales Tax Starter</h1>
+<img src="assets/california-2027-saas-sales-tax-audit-kit-v1-cover.png" width="1280" height="720" alt="Checklist for reviewing 2027 California SaaS sales tax">
+<p>According to the <a href="https://cdtfa.ca.gov/industry/retailers-and-purchasers-of-digital-products">California Department of Tax and Fee Administration</a>, beginning January 1, 2027, sales and use tax generally applies to digital products such as prewritten software, including software accessed remotely.</p>
+<ol>
+<li><strong>Classify each product.</strong> Separate SaaS and AI software from ebooks, media, cloud infrastructure and mixed bundles.</li>
+<li><strong>Record the access date.</strong> Note when the buyer received the right to use the software, separately from the payment date. Record renewals and expansions as new events.</li>
+<li><strong>Check the buyer location.</strong> For remote sales, check billing, delivery, payment-instrument and general mailing addresses in that order.</li>
+<li><strong>Compare the tax.</strong> Use the current rate for the location and compare your estimate with the amount collected.</li>
+<li><strong>Review your own purchases.</strong> If a vendor did not charge tax on a taxable purchase, check whether you may owe use tax.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Save this as <code>check_tax.py</code> and run <code>python check_tax.py</code>. It is a simplified estimate for software that has already been identified as taxable. The rate shown is fictional.</p>
+<pre><code>from datetime import date
+from decimal import Decimal, ROUND_HALF_UP
+
+def estimate(price, transfer_date, california, rate_percent):
+    if date.fromisoformat(transfer_date) &lt; date(2027, 1, 1):
+        return Decimal(&quot;0.00&quot;)
+    if not california:
+        return Decimal(&quot;0.00&quot;)
+    tax = Decimal(price) * Decimal(rate_percent) / Decimal(&quot;100&quot;)
+    return tax.quantize(Decimal(&quot;0.01&quot;), rounding=ROUND_HALF_UP)
+
+if __name__ == &quot;__main__&quot;:
+    # Illustrative rate for a fully taxable software subscription.
+    print(estimate(&quot;100.00&quot;, &quot;2026-12-15&quot;, True, &quot;8.50&quot;))
+    print(estimate(&quot;100.00&quot;, &quot;2027-01-01&quot;, True, &quot;8.50&quot;))</code></pre>
+<h2 lang="ko">무료 시작 가이드</h2>
+<ol lang="ko">
+<li>SaaS와 AI 소프트웨어를 전자책, 미디어, 클라우드 인프라, 묶음 상품과 구분하세요.</li>
+<li>결제일과 별도로 구매자가 사용권을 받은 날짜를 기록하고, 갱신과 확장은 새로운 거래로 기록하세요.</li>
+<li>원격 판매는 청구지, 배송지, 결제수단 주소, 일반 우편 주소 순으로 구매자 지역을 확인하세요.</li>
+<li>해당 지역의 최신 세율로 계산한 금액과 실제 징수한 세금을 비교하세요.</li>
+<li>직접 구매한 과세 상품에 공급자가 세금을 청구하지 않았다면 사용세 납부 의무를 확인하세요.</li>
+</ol>
+<p>This guide provides general information and simplified estimates. It is not tax or legal advice. Confirm your obligations with the CDTFA or a qualified tax professional. Independent product.</p>
+<!-- GUMROAD_URL_PENDING: california-2027-saas-sales-tax-audit-kit-v1 (id 58). Replace product link hrefs with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" data-gumroad-pending="california-2027-saas-sales-tax-audit-kit-v1">The full kit on Gumroad · $12 (coming soon)</a></p>
+</main></body></html>
