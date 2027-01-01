@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Form 1099-DA Checklist — What to Do When Crypto Cost Basis Is Blank — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free checklist for 2026 Form 1099-DA: distinguish blank and zero cost basis, track transfers and reconcile crypto proceeds. 1099-DA 가상자산 취득원가 무료 점검 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/crypto-2027-1099da-starter.html">
+<meta property="og:title" content="Free Form 1099-DA Checklist — What to Do When Crypto Cost Basis Is Blank">
+<meta property="og:description" content="Free checklist for 2026 Form 1099-DA: distinguish blank and zero cost basis, track transfers and reconcile crypto proceeds. 1099-DA 가상자산 취득원가 무료 점검 가이드.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/crypto-2027-1099da-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/crypto-2027-1099da-cost-basis-reconciliation-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free Form 1099-DA Checklist — What to Do When Crypto Cost Basis Is Blank","description":"Free checklist for 2026 Form 1099-DA: distinguish blank and zero cost basis, track transfers and reconcile crypto proceeds. 1099-DA 가상자산 취득원가 무료 점검 가이드.","datePublished":"2027-01-02","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/crypto-2027-1099da-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/crypto-2027-1099da-cost-basis-reconciliation-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#171b3d;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#343c91}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#crypto-2027-1099da-cost-basis-reconciliation-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free Form 1099-DA Checklist — What to Do When Crypto Cost Basis Is Blank</h1>
+<img src="assets/crypto-2027-1099da-cost-basis-reconciliation-kit-v1-cover.png" width="1280" height="720" alt="Fill the 1099-DA cost basis gaps">
+<p>The <a href="https://www.irs.gov/businesses/small-businesses-self-employed/form-1099-da-broker-reporting">IRS explains</a> that for digital asset sales after 2025, brokers generally report gross proceeds, but generally report basis only for covered securities. Crypto acquired before 2026 or transferred into an account is commonly noncovered.</p>
+<ol>
+<li><strong>List every account.</strong> Track lots separately for each exchange and wallet, and keep original statements.</li>
+<li><strong>Separate your own transfers from sales.</strong> Carry the original acquisition date and basis to the receiving account.</li>
+<li><strong>Do not turn a blank into zero.</strong> If box 1g is blank, look for purchase or income records. Use zero only when the basis really is zero.</li>
+<li><strong>Check fees once.</strong> Box 1f proceeds are reduced by transaction costs allocable to the disposal. Compare them with your records without deducting the same fee twice.</li>
+<li><strong>Match sales and swaps.</strong> Compare account, asset, date and quantity. Review aggregated rows and corrected forms manually.</li>
+<li><strong>Prepare for 2027.</strong> Check your broker's official website for tax-certification requests. The IRS lists the current backup withholding rate as 24%; exemptions and transition relief may apply.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Run this with fictional values first. It calculates the gain or loss when selling part of a single lot, where proceeds are already net of disposal fees.</p>
+<pre><code>from decimal import Decimal
+
+def review(proceeds, sold_units, held_units, lot_basis):
+    proceeds = Decimal(proceeds)
+    sold_units = Decimal(sold_units)
+    held_units = Decimal(held_units)
+    if held_units &lt;= 0 or sold_units &lt;= 0 or sold_units &gt; held_units:
+        raise ValueError(&quot;Check the units&quot;)
+    if lot_basis is None or lot_basis == &quot;&quot;:
+        return &quot;Basis unknown: find your purchase records&quot;
+    basis = Decimal(lot_basis) * sold_units / held_units
+    return f&quot;Basis: {basis:.2f}; gain/loss: {proceeds - basis:.2f}&quot;
+
+print(review(&quot;34950&quot;, &quot;0.5&quot;, &quot;1&quot;, &quot;30000&quot;))
+</code></pre>
+<h2 lang="ko">무료 점검 가이드</h2>
+<ol lang="ko">
+<li>거래소와 지갑별로 거래 내역을 따로 정리하고 원본 명세서를 보관하세요.</li>
+<li>본인 계좌 간 전송을 매도와 구분하고, 원래 취득일과 취득원가를 이어서 기록하세요.</li>
+<li>1099-DA의 1g란이 비어 있으면 0으로 처리하지 말고 구매 또는 소득 기록을 찾으세요.</li>
+<li>1f란과 대조할 때 같은 처분 수수료를 두 번 차감하지 마세요.</li>
+<li>계좌, 자산, 날짜, 수량으로 거래를 대조하고 합산 보고나 수정된 양식을 확인하세요.</li>
+<li>거래소 공식 웹사이트에서 2027년 세무 정보 인증 요청을 확인하세요.</li>
+</ol>
+<p>This guide is a simplified checklist for US individual records, not tax advice. Independent product, not affiliated with the IRS or any exchange.</p>
+<!-- GUMROAD_URL_PENDING: crypto-2027-1099da-cost-basis-reconciliation-kit-v1 (id 62). Replace product link hrefs with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" data-gumroad-pending="crypto-2027-1099da-cost-basis-reconciliation-kit-v1">The full kit on Gumroad · $12 (coming soon)</a></p>
+</main></body></html>
