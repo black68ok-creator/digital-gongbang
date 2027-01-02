@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Coding Agent Portability Checklist — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free bilingual checklist for reducing dependency on one AI coding agent: share project instructions, review MCP connections and compare results. AI 코딩 에이전트 종속성 점검 무료 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/coding-agent-vendor-lockin-starter.html">
+<meta property="og:title" content="Free AI Coding Agent Portability Checklist">
+<meta property="og:description" content="Free bilingual checklist for reducing dependency on one AI coding agent: share project instructions, review MCP connections and compare results. AI 코딩 에이전트 종속성 점검 무료 가이드.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/coding-agent-vendor-lockin-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/coding-agent-vendor-lockin-exit-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free AI Coding Agent Portability Checklist","description":"Free bilingual checklist for reducing dependency on one AI coding agent: share project instructions, review MCP connections and compare results. AI 코딩 에이전트 종속성 점검 무료 가이드.","datePublished":"2027-01-02","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/coding-agent-vendor-lockin-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/coding-agent-vendor-lockin-exit-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#171b3d;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#343c91}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#coding-agent-vendor-lockin-exit-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free AI Coding Agent Portability Checklist</h1>
+<img src="assets/coding-agent-vendor-lockin-exit-kit-v1-cover.png" width="1280" height="720" alt="AI Coding Agent Vendor Lock-in Exit Kit">
+<p>On 1 January 2027, Hacker News users discussed <a href="https://news.ycombinator.com/item?id=51147014">how to avoid AI vendor lock-in</a>. See also <a href="https://news.ycombinator.com/item?id=51139409">the discussion of alternatives to Claude</a>. Start by identifying what your projects would need to move.</p>
+<ol>
+<li><strong>Collect instruction files.</strong> Compare AGENTS.md, CLAUDE.md, GEMINI.md and other agent rules in each directory.</li>
+<li><strong>Resolve conflicts.</strong> Agree on build commands, test commands and project conventions before merging instructions.</li>
+<li><strong>Preserve rule scope.</strong> Keep local and path-specific rules separate from shared instructions.</li>
+<li><strong>List automations and connections.</strong> Record hooks, permissions and MCP servers without copying credential values.</li>
+<li><strong>Export provider-hosted data.</strong> Check conversations, files and retrieval stores before ending access to the old service.</li>
+<li><strong>Compare both agents.</strong> Run the same acceptance tests on the same commit and keep a rollback plan.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Run this from a folder containing your local repositories. It prints file names without reading file contents.</p>
+<pre><code>from pathlib import Path
+import os
+
+root = Path(".")
+skip = {".git", "node_modules", ".venv", "venv"}
+names = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", ".cursorrules", ".mcp.json"}
+
+for current, dirs, files in os.walk(root, followlinks=False):
+    dirs[:] = sorted(d for d in dirs if d not in skip)
+    found = sorted(names.intersection(files))
+    if found:
+        relative = Path(current).relative_to(root)
+        note = "shared instructions present" if "AGENTS.md" in found else "check for a shared instruction file"
+        print(f"{relative}: {', '.join(found)} ({note})")
+</code></pre>
+<h2 lang="ko">무료 전환 점검 가이드</h2>
+<ol lang="ko">
+<li>각 디렉터리의 AGENTS.md, CLAUDE.md, GEMINI.md 등 에이전트 지침 파일을 비교하세요.</li>
+<li>지침을 합치기 전에 빌드 명령, 테스트 명령과 프로젝트 규칙의 충돌을 해결하세요.</li>
+<li>로컬 규칙이나 특정 경로에만 적용되는 규칙은 공통 지침과 분리하세요.</li>
+<li>인증 정보 값을 복사하지 말고 훅, 권한과 MCP 서버의 목록을 기록하세요.</li>
+<li>기존 서비스 이용을 종료하기 전에 공급업체에 저장된 대화, 파일과 검색 데이터를 내보내세요.</li>
+<li>같은 커밋에서 두 에이전트를 테스트하고 원래 환경으로 돌아갈 계획을 준비하세요.</li>
+</ol>
+<p>This is a planning checklist. Always review generated instructions yourself. Independent product; not affiliated with the AI vendors mentioned.</p>
+<!-- GUMROAD_URL_PENDING: coding-agent-vendor-lockin-exit-kit-v1 (id 65). Replace the following product link href with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" data-gumroad-pending="coding-agent-vendor-lockin-exit-kit-v1">The full kit on Gumroad · $12 (coming soon)</a></p>
+</main></body></html>
