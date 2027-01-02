@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Travis CI to GitHub Actions Migration Checklist for 2027 — Digital Gongbang / 디지털공방</title>
+<meta name="description" content="Free bilingual checklist for migrating Travis CI to GitHub Actions: inventory .travis.yml files, rebuild secrets and deployments, and compare CI results. Travis CI GitHub Actions 이전 무료 가이드.">
+<link rel="canonical" href="https://black68ok-creator.github.io/digital-gongbang/travis-ci-github-actions-starter.html">
+<meta property="og:title" content="Free Travis CI to GitHub Actions Migration Checklist for 2027">
+<meta property="og:description" content="Free bilingual checklist for migrating Travis CI to GitHub Actions: inventory .travis.yml files, rebuild secrets and deployments, and compare CI results. Travis CI GitHub Actions 이전 무료 가이드.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://black68ok-creator.github.io/digital-gongbang/travis-ci-github-actions-starter.html">
+<meta property="og:image" content="https://black68ok-creator.github.io/digital-gongbang/assets/travis-ci-2027-github-actions-migration-kit-v1-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Free Travis CI to GitHub Actions Migration Checklist for 2027","description":"Free bilingual checklist for migrating Travis CI to GitHub Actions: inventory .travis.yml files, rebuild secrets and deployments, and compare CI results. Travis CI GitHub Actions 이전 무료 가이드.","datePublished":"2027-01-02","inLanguage":["en","ko"],"mainEntityOfPage":"https://black68ok-creator.github.io/digital-gongbang/travis-ci-github-actions-starter.html","image":"https://black68ok-creator.github.io/digital-gongbang/assets/travis-ci-2027-github-actions-migration-kit-v1-cover.png"}</script>
+<style>body{margin:0;background:#f4f2e9;color:#171b3d;font:17px/1.65 system-ui,sans-serif}main{max-width:800px;margin:auto;padding:28px 20px}img{width:100%;height:auto;border-radius:18px}a{color:#343c91}pre{overflow:auto;padding:14px;background:#e8e5d8;border-radius:10px}</style>
+</head>
+<body><main>
+<p><a href="./#travis-ci-2027-github-actions-migration-kit-v1">← Digital Gongbang / 디지털공방</a></p>
+<h1>Free Travis CI to GitHub Actions Migration Checklist for 2027</h1>
+<img src="assets/travis-ci-2027-github-actions-migration-kit-v1-cover.png" width="1280" height="720" alt="Travis CI 2027 to GitHub Actions Migration Kit">
+<p>On 1 January 2027, <a href="https://news.ycombinator.com/item?id=51150413">a Hacker News user shared a Travis CI customer notice</a> stating that the online platform would no longer be available after 30 June 2027. Confirm the timeline for your account, and use the remaining time to test a replacement.</p>
+<ol>
+<li><strong>Inventory your repositories.</strong> Find every .travis.yml file and every Travis badge in your documentation.</li>
+<li><strong>Check which builds are active.</strong> An existing GitHub Actions workflow does not prove that the Travis build is unused.</li>
+<li><strong>Record the original builds.</strong> Save the build matrix, operating systems, services, test commands and representative logs.</li>
+<li><strong>List settings outside the repository.</strong> Record the names of secrets, scheduled jobs and deployment settings stored in Travis CI.</li>
+<li><strong>Start with a manual workflow.</strong> Give the new workflow read-only permissions and rebuild deployments separately.</li>
+<li><strong>Compare the same commit.</strong> Run both systems, investigate differences, and only then change automatic triggers, required checks and badges.</li>
+</ol>
+<h2>Free Python snippet</h2>
+<p>Run this from a folder containing your local repositories. It only reads file names.</p>
+<pre><code>from pathlib import Path
+
+root = Path(&quot;.&quot;)
+skip = {&quot;.git&quot;, &quot;node_modules&quot;, &quot;.venv&quot;, &quot;venv&quot;}
+
+for path in sorted(root.rglob(&quot;*&quot;)):
+    relative = path.relative_to(root)
+    if any(part in skip for part in relative.parts):
+        continue
+    if path.name in {&quot;.travis.yml&quot;, &quot;.travis.yaml&quot;} and path.is_file():
+        workflows = path.parent / &quot;.github&quot; / &quot;workflows&quot;
+        existing = workflows.is_dir() and any(
+            p.suffix in {&quot;.yml&quot;, &quot;.yaml&quot;} for p in workflows.iterdir() if p.is_file()
+        )
+        note = &quot;check whether Travis is still active&quot; if existing else &quot;review for migration&quot;
+        print(f&quot;{relative}: {note}&quot;)
+</code></pre>
+<h2 lang="ko">무료 이전 점검 가이드</h2>
+<ol lang="ko">
+<li>모든 저장소에서 .travis.yml 파일을 찾고 문서에 있는 Travis CI 배지를 확인하세요.</li>
+<li>GitHub Actions 워크플로가 이미 있더라도 Travis 빌드가 아직 실행 중인지 확인하세요.</li>
+<li>기존 빌드 매트릭스, 운영 체제, 서비스, 테스트 명령과 대표 로그를 기록하세요.</li>
+<li>Travis CI에만 저장된 시크릿의 이름, 예약 작업과 배포 설정을 정리하세요.</li>
+<li>새 워크플로는 읽기 전용 권한으로 수동 실행하고, 배포는 별도로 다시 구성하세요.</li>
+<li>같은 커밋에서 두 시스템의 결과를 비교한 뒤 자동 실행, 필수 검사와 배지를 변경하세요.</li>
+</ol>
+<p>This is a planning checklist. Always review the converted workflow yourself. Independent product; not affiliated with Travis CI or GitHub.</p>
+<!-- GUMROAD_URL_PENDING: travis-ci-2027-github-actions-migration-kit-v1 (id 64). Replace the following product link href with the Gumroad URL after listing. -->
+<p><a href="GUMROAD_URL_PENDING" data-gumroad-pending="travis-ci-2027-github-actions-migration-kit-v1">The full kit on Gumroad · $12 (coming soon)</a></p>
+</main></body></html>
